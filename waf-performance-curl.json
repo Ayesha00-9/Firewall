@@ -1,0 +1,40 @@
+{
+  "endpoint": "https://localhost:8444/health",
+  "client": "curl.exe",
+  "warmup_requests": 5,
+  "results": [
+    {
+      "concurrency": 1,
+      "requests": 40,
+      "responses": {
+        "200": 40
+      },
+      "median_ms": 37.68,
+      "p95_ms": 55.47,
+      "requests_per_second": 18.36,
+      "error_rate_percent": 0.0
+    },
+    {
+      "concurrency": 4,
+      "requests": 40,
+      "responses": {
+        "200": 40
+      },
+      "median_ms": 43.66,
+      "p95_ms": 62.38,
+      "requests_per_second": 59.26,
+      "error_rate_percent": 0.0
+    },
+    {
+      "concurrency": 8,
+      "requests": 40,
+      "responses": {
+        "200": 40
+      },
+      "median_ms": 77.56,
+      "p95_ms": 115.36,
+      "requests_per_second": 64.92,
+      "error_rate_percent": 0.0
+    }
+  ]
+}

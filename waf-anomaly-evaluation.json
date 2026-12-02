@@ -1,0 +1,102 @@
+{
+  "dataset": "Synthetic. Ten normal warm-up requests per source, excluded from scoring.",
+  "method": "Replay into the existing per-source timing heuristic using a simulated clock.",
+  "confusion_matrix": {
+    "tp": 3,
+    "fp": 2,
+    "tn": 4,
+    "fn": 3
+  },
+  "precision": 0.6,
+  "recall": 0.5,
+  "false_positive_rate": 0.3333,
+  "unexpected_blocks": 0,
+  "observations": [
+    {
+      "scenario": "normal browsing",
+      "gap_seconds": 2.0,
+      "expected_alert": false,
+      "observed_alert": false,
+      "gateway_decision": 0
+    },
+    {
+      "scenario": "normal browsing",
+      "gap_seconds": 2.5,
+      "expected_alert": false,
+      "observed_alert": false,
+      "gateway_decision": 0
+    },
+    {
+      "scenario": "normal browsing",
+      "gap_seconds": 1.8,
+      "expected_alert": false,
+      "observed_alert": false,
+      "gateway_decision": 0
+    },
+    {
+      "scenario": "normal parallel page loads",
+      "gap_seconds": 0.1,
+      "expected_alert": false,
+      "observed_alert": true,
+      "gateway_decision": 0
+    },
+    {
+      "scenario": "normal parallel page loads",
+      "gap_seconds": 0.18,
+      "expected_alert": false,
+      "observed_alert": true,
+      "gateway_decision": 0
+    },
+    {
+      "scenario": "normal parallel page loads",
+      "gap_seconds": 2.0,
+      "expected_alert": false,
+      "observed_alert": false,
+      "gateway_decision": 0
+    },
+    {
+      "scenario": "fast burst",
+      "gap_seconds": 0.07,
+      "expected_alert": true,
+      "observed_alert": true,
+      "gateway_decision": 0
+    },
+    {
+      "scenario": "fast burst",
+      "gap_seconds": 0.1,
+      "expected_alert": true,
+      "observed_alert": true,
+      "gateway_decision": 0
+    },
+    {
+      "scenario": "fast burst",
+      "gap_seconds": 0.15,
+      "expected_alert": true,
+      "observed_alert": true,
+      "gateway_decision": 0,
+      "first_detection_seconds_from_first_burst_request": 0.0
+    },
+    {
+      "scenario": "moderate burst",
+      "gap_seconds": 0.5,
+      "expected_alert": true,
+      "observed_alert": false,
+      "gateway_decision": 0
+    },
+    {
+      "scenario": "moderate burst",
+      "gap_seconds": 0.6,
+      "expected_alert": true,
+      "observed_alert": false,
+      "gateway_decision": 0
+    },
+    {
+      "scenario": "moderate burst",
+      "gap_seconds": 0.75,
+      "expected_alert": true,
+      "observed_alert": false,
+      "gateway_decision": 0,
+      "first_detection_seconds_from_first_burst_request": null
+    }
+  ]
+}

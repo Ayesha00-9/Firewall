@@ -1,0 +1,16 @@
+{
+  "listeners": {
+    "web": {"bind": ["127.0.0.1", 8480], "upstream": ["127.0.0.1", 8080]},
+    "canary": {"bind": ["127.0.0.1", 8481], "decoy": true}
+  },
+  "max_connections": 128,
+  "session_seconds": 300,
+  "baseline": {"warmup": 8, "factor": 5, "capacity": 4096},
+  "rollback_guard": {"service": "web", "cidr": "127.0.0.1/32", "threshold": 3, "window_seconds": 15},
+  "policy": {
+    "adaptive": {"threshold": 3, "window": 60, "cooldown": 120},
+    "rules": [
+      {"id": "local-web", "service": "web", "cidr": "127.0.0.1/32", "action": "allow"}
+    ]
+  }
+}

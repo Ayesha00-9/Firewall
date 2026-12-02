@@ -1,0 +1,152 @@
+{
+  "baseline": [
+    {
+      "case": "home",
+      "method": "GET",
+      "path": "/",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "health",
+      "method": "GET",
+      "path": "/health",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "api",
+      "method": "GET",
+      "path": "/api/status",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "login",
+      "method": "POST",
+      "path": "/login",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "registration",
+      "method": "POST",
+      "path": "/register",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "invalid login",
+      "method": "POST",
+      "path": "/login",
+      "expected": 400,
+      "actual": 400,
+      "passed": true
+    },
+    {
+      "case": "unknown route",
+      "method": "GET",
+      "path": "/unknown",
+      "expected": 404,
+      "actual": 404,
+      "passed": true
+    },
+    {
+      "case": "disallowed method",
+      "method": "PROPFIND",
+      "path": "/health",
+      "expected": 403,
+      "actual": 403,
+      "passed": true,
+      "audit": {
+        "event_id": "179594206738.750345",
+        "interrupted": true,
+        "status": 403,
+        "rules": [
+          "911100",
+          "949110"
+        ]
+      }
+    }
+  ],
+  "categories": [
+    {
+      "category": "method enforcement",
+      "findings": [
+        {
+          "result": "verified block",
+          "audit": {
+            "event_id": "179594206738.750345",
+            "interrupted": true,
+            "status": 403,
+            "rules": [
+              "911100",
+              "949110"
+            ]
+          }
+        }
+      ],
+      "status": "evidence recorded"
+    },
+    {
+      "category": "sql injection",
+      "findings": [],
+      "status": "unverified"
+    },
+    {
+      "category": "xss",
+      "findings": [],
+      "status": "unverified"
+    },
+    {
+      "category": "path traversal",
+      "findings": [],
+      "status": "unverified"
+    },
+    {
+      "category": "command injection",
+      "findings": [],
+      "status": "unverified"
+    },
+    {
+      "category": "ssrf",
+      "findings": [],
+      "status": "unverified"
+    },
+    {
+      "category": "local file inclusion",
+      "findings": [],
+      "status": "unverified"
+    },
+    {
+      "category": "remote file inclusion",
+      "findings": [],
+      "status": "unverified"
+    },
+    {
+      "category": "malicious uploads",
+      "findings": [],
+      "status": "unverified"
+    },
+    {
+      "category": "brute force",
+      "findings": [],
+      "status": "unverified"
+    },
+    {
+      "category": "bots",
+      "findings": [],
+      "status": "unverified"
+    },
+    {
+      "category": "api abuse",
+      "findings": [],
+      "status": "unverified"
+    }
+  ]
+}

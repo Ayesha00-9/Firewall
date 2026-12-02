@@ -1,0 +1,77 @@
+{
+  "cases": [
+    {
+      "case": "home",
+      "method": "GET",
+      "path": "/",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "health",
+      "method": "GET",
+      "path": "/health",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "api",
+      "method": "GET",
+      "path": "/api/status",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "login",
+      "method": "POST",
+      "path": "/login",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "registration",
+      "method": "POST",
+      "path": "/register",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "invalid login",
+      "method": "POST",
+      "path": "/login",
+      "expected": 400,
+      "actual": 400,
+      "passed": true
+    },
+    {
+      "case": "unknown route",
+      "method": "GET",
+      "path": "/unknown",
+      "expected": 404,
+      "actual": 404,
+      "passed": true
+    },
+    {
+      "case": "disallowed method",
+      "method": "PROPFIND",
+      "path": "/health",
+      "expected": 403,
+      "actual": 403,
+      "passed": true,
+      "audit": {
+        "event_id": "179594206738.750345",
+        "interrupted": true,
+        "status": 403,
+        "rules": [
+          "911100",
+          "949110"
+        ]
+      }
+    }
+  ]
+}

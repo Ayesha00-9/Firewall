@@ -1,0 +1,32 @@
+services:
+  waf:
+    image: owasp/modsecurity-crs:nginx
+    environment:
+      BACKEND: http://gateway:8088
+      MODSEC_RULE_ENGINE: "${GATE_WAF_MODE:-DetectionOnly}"
+      SSL_CERT_FILE: /gate-certs/localhost.crt
+      SSL_CERT_KEY_FILE: /gate-certs/localhost.key
+    ports:
+      - "127.0.0.1:8088:8080"
+      - "127.0.0.1:8444:8443"
+    volumes:
+      - ./certs:/gate-certs:ro
+    depends_on:
+      - gateway
+
+  origin:
+    build: ./lab
+
+  gateway:
+    build: ./lab
+    entrypoint: ["python", "-B", "gateway.py", "--bind", "0.0.0.0", "--origin", "origin:8000", "--dashboard-bind", "0.0.0.0"]
+    environment:
+      GATE_ADMIN_PASSWORD: "${GATE_ADMIN_PASSWORD:-}"
+      GATE_VIEWER_PASSWORD: "${GATE_VIEWER_PASSWORD:-}"
+    ports:
+      - "127.0.0.1:8090:8090"
+    volumes:
+      - ./crs-events.jsonl:/lab/crs-events.jsonl:ro
+      - ./crs-alert-receipts.jsonl:/lab/crs-alert-receipts.jsonl:ro
+    depends_on:
+      - origin

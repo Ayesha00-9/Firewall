@@ -1,0 +1,40 @@
+{
+  "endpoint": "https://localhost:8444/health",
+  "expected_status": 200,
+  "warmup_requests": 5,
+  "results": [
+    {
+      "concurrency": 1,
+      "requests": 40,
+      "responses": {
+        "200": 40
+      },
+      "median_ms": 2059.06,
+      "p95_ms": 2091.0,
+      "requests_per_second": 0.49,
+      "error_rate_percent": 0.0
+    },
+    {
+      "concurrency": 4,
+      "requests": 40,
+      "responses": {
+        "200": 40
+      },
+      "median_ms": 2056.64,
+      "p95_ms": 2073.44,
+      "requests_per_second": 1.94,
+      "error_rate_percent": 0.0
+    },
+    {
+      "concurrency": 8,
+      "requests": 40,
+      "responses": {
+        "200": 40
+      },
+      "median_ms": 2067.17,
+      "p95_ms": 2090.01,
+      "requests_per_second": 3.86,
+      "error_rate_percent": 0.0
+    }
+  ]
+}

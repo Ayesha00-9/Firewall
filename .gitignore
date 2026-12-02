@@ -1,0 +1,29 @@
+# Local configuration and Gmail credentials
+.env
+.env.*
+!.env.example
+gate-gmail-credential.xml
+
+# Locally generated TLS certificates and private keys
+/certs/*.crt
+/certs/*.key
+/certs/*.pem
+/certs/*.pfx
+
+# WAF events, alert receipts, and local review data
+crs-events.jsonl
+crs-alert-receipts.jsonl
+/gate-reviews/
+*.sqlite
+*.sqlite-*
+*.log
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local archives and backups
+*.zip
+*.bak
